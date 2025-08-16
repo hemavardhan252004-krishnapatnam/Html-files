@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bike Riding Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #game-container {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      border: 1px solid #333;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+
+    #bike {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 100px;
+      background-image: url('bike.png');
+      background-size: cover;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bike Riding Game</h1>
+  <div id="game-container">
+    <div id="bike"></div>
+  </div>
+
+  <script>
+    var bikeElement = document.getElementById('bike');
+    var bikePosition = 0;
+
+    function moveBike(event) {
+      var key = event.key;
+      var speed = 10;
+
+      if (key === 'ArrowLeft') {
+        bikePosition -= speed;
+        if (bikePosition < 0) {
+          bikePosition = 0;
+        }
+      } else if (key === 'ArrowRight') {
+        var containerWidth = document.getElementById('game-container').offsetWidth;
+        var bikeWidth = bikeElement.offsetWidth;
+        var maxPosition = containerWidth - bikeWidth;
+
+        bikePosition += speed;
+        if (bikePosition > maxPosition) {
+          bikePosition = maxPosition;
+        }
+      }
+
+      bikeElement.style.left = bikePosition + 'px';
+    }
+
+    document.addEventListener('keydown', moveBike);
+  </script>
+</body>
+</html>

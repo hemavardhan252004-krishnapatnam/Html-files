@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Snake Game</title>
+  <style>
+    #game-board {
+      width: 400px;
+      height: 500px;
+      border: 1px-solid #000;
+      position: relative;
+    }
+
+    .snake {
+      width: 20px;
+      height: 20px;
+      background-color: green;
+      position: absolute;
+    }
+
+    .food {
+      width: 30px;
+      height: 20px;
+      background-color: brown;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <h1>Snake Game</h1>
+  <div id="game-board"></div>
+
+  <script>
+    // Constants
+    const BOARD_SIZE = 30;
+    const CELL_SIZE = 20;
+    const INITIAL_SPEED = 200;
+
+    // Variables
+    let snake = [{ x: 10, y: 10 }];
+    let food = { x: 15, y: 10 };
+    let direction = 'right';
+    let intervalId;
+    let speed = INITIAL_SPEED;
+
+    // Initialize the game board
+    const gameBoard = document.getElementById('game-board');
+
+    function renderSnake() {
+      gameBoard.innerHTML = '';
+      snake.forEach(segment => {
+        const snakeElement = document.createElement('div');
+        snakeElement.className = 'snake';
+        snakeElement.style.left = `${segment.x * CELL_SIZE}px`;
+        snakeElement.style.top = `${segment.y * CELL_SIZE}px`;
+        gameBoard.appendChild(snakeElement);
+      });
+    }
+
+    function renderFood() {
+      const foodElement = document.createElement('div');
+      foodElement.className = 'food';
+      foodElement.style.left = `${food.x * CELL_SIZE}px`;
+      foodElement.style.top = `${food.y * CELL_SIZE}px`;
+      gameBoard.appendChild(foodElement);
+    }
+
+    function moveSnake() {
+      const head = { ...snake[0] };
+      switch (direction) {
+        case 'up':
+          head.y--;
+          break;
+        case 'down':
+          head.y++;
+          break;
+        case 'left':
+          head.x--;
+          break;
+        case 'right':
+          head.x++;
+          break;
+      }
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        // The snake has eaten the food
+        generateFood();
+        speed -= 10;
+      } else {
+        // Remove the tail segment
+        snake.pop();
+      }
+      renderSnake();
+      checkCollision();
+    }
+
+    function generateFood() {
+      food.x = Math.floor(Math.random() * BOARD_SIZE);
+      food.y = Math.floor(Math.random() * BOARD_SIZE);
+      // Check if the food is generated on the snake's body
+      if (snake.some(segment => segment.x === food.x && segment.y === food.y)) {
+        generateFood();
+      }
+    }
+
+    function changeDirection(event) {
+      const key = event.keyCode;
+      if (key === 37 && direction !== 'right') {
+        direction = 'left';
+      } else if (key === 38 && direction !== 'down') {
+        direction = 'up';
+      } else if (key === 39 && direction !== 'left') {
+        direction = 'right';
+      } else if (key === 40 && direction !== 'up') {
+        direction = 'down';
+      }
+    }
+
+    function checkCollision() {
+      const head = snake[0];
+      // Check collision with the game board boundaries
+      if (
+        head.x < 0 ||
+        head.x >= BOARD_SIZE ||
+        head.y < 0 ||
+        head.y >= BOARD_SIZE
+      ) {
+        gameOver();
+      }
+      // Check collision with the snake's body
+      if (snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y)) {
+        gameOver();
+      }
+    }
+
+    function gameOver() {
+      clearInterval(intervalId);
+      alert('Game Over!');
+      resetGame();
+    }
+
+    function resetGame() {
+      snake = [{ x: 10, y: 10 }];
+      direction = 'right';
+      speed = INITIAL_SPEED;
+      generateFood();
+      intervalId = setInterval(moveSnake, speed);
+    }
+
+    // Start the game
+    window.addEventListener('keydown', changeDirection);
+    resetGame();
+    renderFood();
+  </script>
+</body>
+</html>

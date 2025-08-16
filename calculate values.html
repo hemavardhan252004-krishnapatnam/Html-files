@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    .calculator {
+      width: 500px;
+      margin: 0 auto;
+      padding: 40px;
+      border: 4px solid black;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 30px;
+    }
+
+    button {
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="result" readonly>
+    <div class="keypad">
+      <button onclick="clearResult()">C</button>
+      <button onclick="deleteValue()">&larr;</button>
+      <button onclick="appendValue(7)">7</button>
+      <button onclick="appendValue(8)">8</button>
+      <button onclick="appendValue(9)">9</button>
+      <button onclick="appendOperator('+')">+</button>
+      <button onclick="appendValue(4)">4</button>
+      <button onclick="appendValue(5)">5</button>
+      <button onclick="appendValue(6)">6</button>
+      <button onclick="appendOperator('-')">-</button>
+      <button onclick="appendValue(1)">1</button>
+      <button onclick="appendValue(2)">2</button>
+      <button onclick="appendValue(3)">3</button>
+      <button onclick="appendOperator('*')">*</button>
+      <button onclick="appendValue(0)">0</button>
+      <button onclick="appendOperator('/')">/</button>
+      <button onclick="calculate()">=</button>
+    </div>
+  </div>
+  <script>
+    let result = document.getElementById('result');
+
+    function appendValue(value) {
+      result.value += value;
+    }
+
+    function appendOperator(operator) {
+      result.value += operator;
+    }
+
+    function calculate() {
+      try {
+        result.value = eval(result.value);
+      } catch (error) {
+        result.value = 'Error';
+      }
+    }
+
+    function clearResult() {
+      result.value = '';
+    }
+
+    function deleteValue() {
+      result.value = result.value.slice(0, -1);
+    }
+  </script>
+</body>
+</html>

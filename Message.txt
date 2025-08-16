@@ -1,0 +1,3 @@
+
+class Message{
+public class void main {

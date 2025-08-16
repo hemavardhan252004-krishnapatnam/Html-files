@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hangman</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #word {
+      margin: 20px 0;
+      font-size: 24px;
+    }
+
+    #guesses {
+      margin-bottom: 10px;
+    }
+
+    #guesses span {
+      margin-right: 5px;
+    }
+
+    #message {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hangman Game</h1>
+  <div id="word"></div>
+  <div id="guesses"></div>
+  <p id="message"></p>
+
+  <script>
+    var words = ["hangman", "javascript", "programming", "openai", "game"];
+    var word = words[Math.floor(Math.random() * words.length)];
+    var wordLength = word.length;
+    var guesses = [];
+    var remainingGuesses = 6;
+
+    function displayWord() {
+      var display = '';
+      for (var i = 0; i < wordLength; i++) {
+        if (guesses.includes(word[i])) {
+          display += word[i];
+        } else {
+          display += '_';
+        }
+        display += ' ';
+      }
+      document.getElementById('word').textContent = display;
+    }
+
+    function displayGuesses() {
+      var display = 'Guesses: ';
+      for (var i = 0; i < guesses.length; i++) {
+        display += guesses[i] + ' ';
+      }
+      document.getElementById('guesses').textContent = display;
+    }
+
+    function checkGuess(guess) {
+      if (guesses.includes(guess)) {
+        setMessage('You already guessed that letter. Try another one.');
+        return;
+      }
+
+      guesses.push(guess);
+
+      if (word.includes(guess)) {
+        setMessage('Good guess! Keep going.');
+      } else {
+        remainingGuesses--;
+        setMessage('Wrong guess! ' + remainingGuesses + ' guesses remaining.');
+      }
+
+      displayWord();
+      displayGuesses();
+
+      if (remainingGuesses === 0) {
+        endGame(false);
+      }
+
+      if (!document.getElementById('word').textContent.includes('_')) {
+        endGame(true);
+      }
+    }
+
+    function setMessage(msg) {
+      document.getElementById('message').textContent = msg;
+    }
+
+    function endGame(win) {
+      if (win) {
+        setMessage('Congratulations! You won!');
+      } else {
+        setMessage('Game over. The word was: ' + word);
+      }
+
+      document.removeEventListener('keydown', handleKeydown);
+    }
+
+    function handleKeydown(event) {
+      var key = event.key.toLowerCase();
+      if (/^[a-z]$/.test(key)) {
+        checkGuess(key);
+      }
+    }
+
+    displayWord();
+    displayGuesses();
+    document.addEventListener('keydown', handleKeydown);
+  </script>
+</body>
+</html>
